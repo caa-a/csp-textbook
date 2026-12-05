@@ -1,0 +1,117 @@
+/* ============================================================
+   信息学竞赛数字教材 · 自定义样式
+   作用：统一中文排版、首页卡片、练习题块与代码块观感
+   ============================================================ */
+
+:root {
+  --md-text-font: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  --md-code-font: "Cascadia Code", "Consolas", "JetBrains Mono", monospace;
+}
+
+/* 正文行距与段距：屏幕阅读比纸质教材更需要留白 */
+.md-typeset {
+  font-size: 0.78rem;
+  line-height: 1.85;
+}
+
+.md-typeset h1 {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.md-typeset h2 {
+  margin-top: 2.2em;
+  padding-bottom: 0.25em;
+  border-bottom: 2px solid var(--md-primary-fg-color--light);
+}
+
+/* 首页 hero 区 */
+.hero {
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 1.2rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(63, 81, 181, .12), rgba(0, 188, 212, .12));
+  border: 1px solid rgba(63, 81, 181, .18);
+}
+
+.hero h1 {
+  margin: 0 0 .4rem 0;
+  border: none;
+}
+
+.hero p {
+  margin: 0;
+  color: var(--md-default-fg-color--light);
+}
+
+/* 首页卡片：悬停轻微上浮，提示可点击 */
+.md-typeset .grid.cards > ul > li {
+  border-radius: 10px;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.md-typeset .grid.cards > ul > li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .12);
+  border-color: var(--md-accent-fg-color);
+}
+
+/* 练习题块：与“提示/注意”区分为中性灰蓝 */
+.exercise {
+  border-left: 4px solid var(--md-accent-fg-color);
+  background: rgba(0, 188, 212, .07);
+  padding: .7rem 1rem;
+  border-radius: 6px;
+  margin: 1rem 0;
+}
+
+.exercise::before {
+  content: "✎ 练习";
+  display: block;
+  font-weight: 700;
+  margin-bottom: .3rem;
+  color: var(--md-accent-fg-color);
+}
+
+/* 学习目标块 */
+.goal {
+  border: 1px dashed var(--md-primary-fg-color--light);
+  border-radius: 8px;
+  padding: .7rem 1rem;
+  margin: 1rem 0;
+  background: rgba(63, 81, 181, .05);
+}
+
+.goal::before {
+  content: "◎ 本节学习目标";
+  display: block;
+  font-weight: 700;
+  margin-bottom: .3rem;
+  color: var(--md-primary-fg-color);
+}
+
+/* 代码块行号与复制按钮的可读性微调 */
+.md-typeset pre > code {
+  font-size: 0.72rem;
+  line-height: 1.7;
+}
+
+.md-typeset .highlight span.linenos {
+  opacity: .45;
+}
+
+/* 表格在窄屏可横向滚动，避免撑破版心 */
+.md-typeset table:not([class]) {
+  font-size: 0.72rem;
+}
+
+/* 标签页（多解法切换）圆角 */
+.md-typeset .tabbed-set {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* 页脚版权文字弱化 */
+.md-copyright {
+  opacity: .75;
+}
