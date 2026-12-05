@@ -1,0 +1,149 @@
+# ============================================================
+# 信息学竞赛数字教材 · MkDocs 配置文件
+# 技术栈：MkDocs 1.6 + Material for MkDocs 9.8
+# ============================================================
+site_name: 信息学竞赛数字教材
+site_description: 面向中小学信息技术竞赛（CSP-J/S）的数字教材原型，基于 MkDocs + Material 构建
+site_author: 陈锐 · 教育技术学
+site_url: https://caa-a.github.io/csp-textbook/
+copyright: 课程实验作品 · 素材仅用于教学演示
+
+docs_dir: docs
+site_dir: site
+use_directory_urls: true
+
+theme:
+  name: material
+  language: zh                       # 界面汉化：目录、搜索、翻页均为中文
+  font: false                        # 不加载 Google 字体，教室断网也能正常显示
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/weather-night
+        name: 切换到暗色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/weather-sunny
+        name: 切换到亮色模式
+  features:
+    - navigation.tabs                # 顶部一级导航
+    - navigation.tabs.sticky         # 滚动时导航吸顶
+    - navigation.sections            # 侧栏按章分组
+    - navigation.indexes             # 章节首页
+    - navigation.top                 # 回到顶部
+    - navigation.footer              # 上一页/下一页
+    - navigation.tracking            # 地址栏跟随当前小节
+    - toc.follow                     # 目录跟随阅读位置
+    - search.suggest                 # 搜索联想
+    - search.highlight               # 搜索关键词高亮
+    - search.share                   # 搜索结果可分享
+    - content.code.copy              # 代码块一键复制
+    - content.code.annotate          # 代码行内注释标记
+    - content.tabs.link              # 多语言/多解法标签联动
+    - content.tooltips               # 术语悬浮提示
+  icon:
+    logo: material/book-open-page-variant
+
+extra_css:
+  - assets/extra.css
+
+plugins:
+  - search:
+      lang:
+        - zh
+        - en
+      separator: '[\s\u200b\-]'
+  - tags
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.keys
+  - pymdownx.caret
+  - pymdownx.mark
+  - pymdownx.tilde
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/solid/book
+      link: https://www.luogu.com.cn/
+      name: 洛谷题库（练习与评测）
+    - icon: fontawesome/solid/code
+      link: https://www.hello-algo.com/
+      name: 参考平台《Hello 算法》
+
+nav:
+  - 首页: index.md
+  - 导学:
+      - 导学/index.md
+      - 如何使用本教材: 导学/如何使用本教材.md
+      - 竞赛地图与学习路径: 导学/竞赛地图与学习路径.md
+  - 第一章 · C++ 起步:
+      - 01语言基础/index.md
+      - 开发环境与第一个程序: 01语言基础/开发环境与第一个程序.md
+      - 变量、类型与输入输出: 01语言基础/变量与输入输出.md
+      - 分支与循环: 01语言基础/分支与循环.md
+      - 数组与字符串: 01语言基础/数组与字符串.md
+      - 函数与递归: 01语言基础/函数与递归.md
+  - 第二章 · 算法基础:
+      - 02算法基础/index.md
+      - 枚举与模拟: 02算法基础/枚举与模拟.md
+      - 排序与查找: 02算法基础/排序与查找.md
+      - 贪心: 02算法基础/贪心.md
+      - 二分答案: 02算法基础/二分答案.md
+      - 前缀和与差分: 02算法基础/前缀和与差分.md
+  - 第三章 · 数据结构:
+      - 03数据结构/index.md
+      - 栈与队列: 03数据结构/栈与队列.md
+      - 并查集与链表: 03数据结构/并查集与链表.md
+  - 第四章 · 进阶:
+      - 04进阶/index.md
+      - 动态规划入门: 04进阶/动态规划入门.md
+      - 图与搜索: 04进阶/图与搜索.md
+  - 真题与训练:
+      - 05真题/index.md
+      - CSP-J 2024 四题精讲: 05真题/CSP-J2024四题精讲.md
+      - 题单与训练计划: 05真题/题单与训练计划.md
+  - 附录:
+      - 06附录/index.md
+      - 复杂度速查: 06附录/复杂度速查.md
+      - 常见错误清单: 06附录/常见错误清单.md
+      - 术语表: 06附录/术语表.md
